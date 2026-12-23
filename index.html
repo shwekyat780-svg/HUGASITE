@@ -205,6 +205,44 @@ h1 .green{
   color:#789481;
   font-size:13px;
 }
+    .refid-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 245px;
+        margin-top: 14px;
+        padding: 15px 25px;
+        border: 1px solid #aaff5588;
+        border-radius: 9px;
+        background: #0b2c1b;
+        color: var(--green);
+        font-family: 'Orbitron',sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+        .refid-btn:hover:not(:disabled) {
+            background: #174b29;
+            box-shadow: 0 0 20px #aaff5544;
+            transform: translateY(-3px);
+        }
+
+        .refid-btn:disabled {
+            opacity: .3;
+            cursor: not-allowed;
+            filter: grayscale(1);
+        }
+
+    #refIdStatus {
+        margin-top: 8px;
+        color: var(--green);
+        font-size: 13px;
+    }
+
 
 /* GAME ART */
 
@@ -470,30 +508,36 @@ footer strong{color:var(--green)}
 
 <section class="hero">
 
-  <div class="hero-content">
-    <div class="eyebrow">WELCOME TO HUGA WORLD</div>
+    <div class="hero-content">
+        <div class="eyebrow">WELCOME TO HUGA WORLD</div>
 
-    <h1>
-      PLAY<br>
-      <span class="green">YOUR</span><br>
-      GAME.
-    </h1>
+        <h1>
+            PLAY<br>
+            <span class="green">YOUR</span><br>
+            GAME.
+        </h1>
 
-    <p class="hero-description">
-      Enter the exciting jungle world of HUGA.
-      Discover the Monkey Coconut Game and enjoy
-      an exciting gaming experience on your device.
-    </p>
+        <p class="hero-description">
+            Enter the exciting jungle world of HUGA.
+            Discover the Monkey Coconut Game and enjoy
+            an exciting gaming experience on your device.
+        </p>
 
-    <a class="download-btn" href="https://files.catbox.moe/ey1tt8.apk">
-      <span>⬇</span>
-     ဒေါင်းလော့လုပ်မည်
-    </a>
+        <a class="download-btn" href="https://files.catbox.moe/ey1tt8.apk">
+            <span>⬇</span>
+            ဒေါင်းလော့လုပ်မည်
+        </a>
 
-    <div class="small-note">
-      Available for supported mobile devices
+        <button class="refid-btn" id="refIdBtn" onclick="copyRefId()" disabled>
+            📋 REF ID COPY
+        </button>
+
+        <div id="refIdStatus"></div>
+
+        <div class="small-note">
+            Available for supported mobile devices
+        </div>
     </div>
-  </div>
 
   <div class="game-art">
     <div class="monkey">🐒</div>
@@ -568,6 +612,30 @@ for(let i=0;i<35;i++){
   p.style.height=p.style.width;
   particleArea.appendChild(p);
 }
+
+    // REF ID
+    const refId = decodeURIComponent(
+        window.location.pathname.split("/").filter(Boolean).pop() || ""
+    );
+
+    const refButton = document.getElementById("refIdBtn");
+    const refStatus = document.getElementById("refIdStatus");
+
+    if (refId) {
+        refButton.disabled = false;
+    }
+
+    async function copyRefId() {
+        if (!refId) return;
+
+        try {
+            await navigator.clipboard.writeText(refId);
+            refStatus.textContent = "✓ " + refId + " Copied Successfully!";
+        } catch (error) {
+            refStatus.textContent = "Copy မအောင်မြင်ပါ။";
+        }
+    }
+
 </script>
 
 </body>
