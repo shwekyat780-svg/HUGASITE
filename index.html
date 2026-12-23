@@ -1,89 +1,574 @@
+
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Welcome to Firebase Hosting</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#041b10">
+<title>HUGA | Official Game Platform</title>
 
-    <!-- update the version number as needed -->
-    <script defer src="/__/firebase/12.13.0/firebase-app-compat.js"></script>
-    <!-- include only the Firebase features as you need -->
-    <script defer src="/__/firebase/12.13.0/firebase-auth-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-database-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-firestore-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-functions-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-messaging-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-storage-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-analytics-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-remote-config-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-performance-compat.js"></script>
-    <!-- 
-      initialize the SDK after all desired features are loaded, set useEmulator to false
-      to avoid connecting the SDK to running emulators.
-    -->
-    <script defer src="/__/firebase/init.js?useEmulator=true"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap');
 
-    <style media="screen">
-      body { background: #ECEFF1; color: rgba(0,0,0,0.87); font-family: Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
-      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px; border-radius: 3px; }
-      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
-      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
-      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
-      #message a { display: block; text-align: center; background: #039be5; text-transform: uppercase; text-decoration: none; color: white; padding: 16px; border-radius: 4px; }
-      #message, #message a { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
-      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
-      @media (max-width: 600px) {
-        body, #message { margin-top: 0; background: white; box-shadow: none; }
-        body { border-top: 16px solid #ffa100; }
-      }
-    </style>
-  </head>
-  <body>
-    <div id="message">
-      <h2>Welcome</h2>
-      <h1>Firebase Hosting Setup Complete</h1>
-      <p>You're seeing this because you've successfully setup Firebase Hosting. Now it's time to go build something extraordinary!</p>
-      <a target="_blank" href="https://firebase.google.com/docs/hosting/">Open Hosting Documentation</a>
+:root{
+  --green:#aaff55;
+  --bright:#5cff73;
+  --dark:#041b10;
+  --panel:#0b2c1b;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--dark);
+  color:#fff;
+  font-family:'Rajdhani',Arial,sans-serif;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(circle at 20% 20%,#15552c55,transparent 35%),
+    radial-gradient(circle at 80% 70%,#168b3b33,transparent 35%),
+    linear-gradient(135deg,#03170d,#082d19,#03170d);
+  background-size:200% 200%;
+  animation:bgMove 14s ease infinite;
+}
+
+@keyframes bgMove{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+
+/* PARTICLES */
+
+#particles{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.particle{
+  position:absolute;
+  bottom:-30px;
+  width:4px;
+  height:4px;
+  background:#aaff55;
+  border-radius:50%;
+  opacity:0;
+  box-shadow:0 0 12px #aaff55;
+  animation:particleUp linear infinite;
+}
+
+@keyframes particleUp{
+  0%{transform:translateY(0);opacity:0}
+  15%{opacity:.8}
+  85%{opacity:.5}
+  100%{transform:translateY(-110vh);opacity:0}
+}
+
+/* HEADER */
+
+header{
+  height:76px;
+  padding:0 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#041b10dd;
+  border-bottom:1px solid #4cff5733;
+  backdrop-filter:blur(15px);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo{
+  font-family:'Orbitron',sans-serif;
+  font-size:30px;
+  font-weight:900;
+  letter-spacing:5px;
+  color:var(--green);
+  text-shadow:0 0 20px #aaff5580;
+}
+
+.logo span{color:white}
+
+.header-status{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#b6d5bc;
+  font-size:14px;
+  letter-spacing:2px;
+}
+
+.online-dot{
+  width:8px;
+  height:8px;
+  background:#65ff77;
+  border-radius:50%;
+  box-shadow:0 0 12px #65ff77;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  50%{opacity:.3;transform:scale(.7)}
+}
+
+/* HERO */
+
+.hero{
+  min-height:650px;
+  max-width:1250px;
+  margin:auto;
+  padding:75px 35px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:35px;
+}
+
+.hero-content{
+  max-width:570px;
+  animation:slideLeft 1s ease both;
+}
+
+.eyebrow{
+  color:var(--green);
+  font-family:'Orbitron',sans-serif;
+  font-size:12px;
+  letter-spacing:4px;
+  margin-bottom:25px;
+}
+
+h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(48px,7vw,83px);
+  line-height:1.12;
+  font-weight:900;
+}
+
+h1 .green{
+  color:var(--green);
+  text-shadow:0 0 35px #aaff5566;
+}
+
+.hero-description{
+  color:#b6cbbb;
+  font-size:19px;
+  line-height:1.7;
+  margin:25px 0 32px;
+  max-width:480px;
+}
+
+.download-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-width:245px;
+  padding:17px 28px;
+  border-radius:9px;
+  background:linear-gradient(135deg,#d2ff82,#69e63d);
+  color:#09200e;
+  text-decoration:none;
+  font-family:'Orbitron',sans-serif;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:1px;
+  box-shadow:0 0 25px #8cff5544;
+  transition:.3s;
+  animation:buttonGlow 2s ease-in-out infinite alternate;
+}
+
+.download-btn:hover{
+  transform:translateY(-5px) scale(1.03);
+  box-shadow:0 0 40px #aaff55aa;
+}
+
+@keyframes buttonGlow{
+  from{box-shadow:0 0 12px #aaff5533}
+  to{box-shadow:0 0 30px #aaff5599}
+}
+
+.small-note{
+  margin-top:14px;
+  color:#789481;
+  font-size:13px;
+}
+
+/* GAME ART */
+
+.game-art{
+  width:440px;
+  height:440px;
+  flex-shrink:0;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:radial-gradient(circle,#237d3c 0%,#0a4825 45%,#052515 72%);
+  border:2px solid #74e65b66;
+  box-shadow:0 0 50px #32ff5b25,inset 0 0 60px #aaff5522;
+  animation:floatGame 4s ease-in-out infinite;
+}
+
+.game-art::before{
+  content:"";
+  position:absolute;
+  inset:15px;
+  border:1px dashed #baff7266;
+  border-radius:50%;
+  animation:rotate 30s linear infinite;
+}
+
+.game-art::after{
+  content:"";
+  position:absolute;
+  inset:-15px;
+  border:1px solid #72e95c22;
+  border-radius:50%;
+  animation:rotate 20s linear infinite reverse;
+}
+
+@keyframes floatGame{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-18px)}
+}
+
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+.monkey{
+  position:relative;
+  z-index:2;
+  font-size:180px;
+  filter:drop-shadow(0 15px 20px #0008);
+  animation:monkeyMove 3s ease-in-out infinite;
+}
+
+@keyframes monkeyMove{
+  0%,100%{transform:rotate(-5deg) scale(1)}
+  50%{transform:rotate(5deg) scale(1.07)}
+}
+
+.coconut{
+  position:absolute;
+  z-index:3;
+  font-size:43px;
+  filter:drop-shadow(0 5px 8px #0008);
+}
+
+.coconut.one{
+  top:45px;
+  right:55px;
+  animation:coconutOne 3s ease-in-out infinite;
+}
+
+.coconut.two{
+  bottom:50px;
+  left:45px;
+  animation:coconutTwo 3.5s ease-in-out infinite;
+}
+
+.coconut.three{
+  bottom:65px;
+  right:45px;
+  font-size:32px;
+  animation:coconutOne 4s ease-in-out infinite reverse;
+}
+
+@keyframes coconutOne{
+  0%,100%{transform:translateY(0) rotate(-10deg)}
+  50%{transform:translateY(-22px) rotate(20deg)}
+}
+
+@keyframes coconutTwo{
+  0%,100%{transform:translateY(0) rotate(10deg)}
+  50%{transform:translateY(20px) rotate(-20deg)}
+}
+
+/* SECTION */
+
+.section{
+  max-width:1100px;
+  margin:0 auto;
+  padding:35px 25px 85px;
+}
+
+.section-title{
+  text-align:center;
+  font-family:'Orbitron',sans-serif;
+  font-size:25px;
+  margin-bottom:40px;
+}
+
+.section-title span{color:var(--green)}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.card{
+  background:linear-gradient(145deg,#103a23,#071f13);
+  border:1px solid #4b995044;
+  border-radius:16px;
+  padding:32px 23px;
+  text-align:center;
+  transition:.35s;
+  animation:fadeUp .8s ease both;
+}
+
+.card:nth-child(2){animation-delay:.2s}
+.card:nth-child(3){animation-delay:.4s}
+
+.card:hover{
+  transform:translateY(-10px);
+  border-color:#aaff5588;
+  box-shadow:0 15px 40px #0005;
+}
+
+.card-icon{
+  font-size:43px;
+  margin-bottom:18px;
+}
+
+.card h3{
+  font-family:'Orbitron',sans-serif;
+  font-size:14px;
+  color:var(--green);
+  margin-bottom:12px;
+}
+
+.card p{
+  color:#a9c0ae;
+  font-size:16px;
+  line-height:1.6;
+}
+
+/* BOTTOM BANNER */
+
+.banner{
+  max-width:1050px;
+  margin:0 auto 80px;
+  padding:45px 25px;
+  text-align:center;
+  border:1px solid #aaff5544;
+  border-radius:20px;
+  background:linear-gradient(120deg,#0c4023,#092817,#104324);
+  box-shadow:0 0 45px #39ff5014;
+}
+
+.banner h2{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(22px,4vw,35px);
+  margin-bottom:14px;
+}
+
+.banner h2 span{color:var(--green)}
+
+.banner p{
+  color:#b3cbb9;
+  font-size:17px;
+}
+
+/* FOOTER */
+
+footer{
+  padding:30px 20px;
+  text-align:center;
+  border-top:1px solid #ffffff12;
+  color:#789181;
+  font-size:14px;
+  letter-spacing:1px;
+}
+
+footer strong{color:var(--green)}
+
+/* ENTRANCE */
+
+@keyframes slideLeft{
+  from{opacity:0;transform:translateX(-40px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+  .hero{
+    flex-direction:column-reverse;
+    text-align:center;
+    padding:55px 22px 70px;
+    gap:55px;
+  }
+
+  .hero-content{max-width:600px}
+  .hero-description{margin-left:auto;margin-right:auto}
+  .game-art{width:330px;height:330px}
+  .monkey{font-size:135px}
+  .coconut{font-size:35px}
+  .cards{grid-template-columns:1fr}
+  .section{padding-bottom:60px}
+  .banner{margin:0 18px 60px}
+}
+
+@media(max-width:480px){
+  header{height:65px;padding:0 20px}
+  .logo{font-size:25px;letter-spacing:3px}
+  .header-status{font-size:10px;letter-spacing:1px}
+  .hero{padding-top:40px}
+  .game-art{width:270px;height:270px}
+  .monkey{font-size:110px}
+  .coconut.one{top:30px;right:35px}
+  .coconut.two{bottom:30px;left:30px}
+  .coconut.three{bottom:40px;right:30px}
+  h1{font-size:45px}
+  .hero-description{font-size:17px}
+  .download-btn{width:100%;max-width:300px}
+  .section-title{font-size:20px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<header>
+  <div class="logo">HU<span>GA</span></div>
+  <div class="header-status">
+    <span class="online-dot"></span>
+    OFFICIAL PLATFORM
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+
+  <div class="hero-content">
+    <div class="eyebrow">WELCOME TO HUGA WORLD</div>
+
+    <h1>
+      PLAY<br>
+      <span class="green">YOUR</span><br>
+      GAME.
+    </h1>
+
+    <p class="hero-description">
+      Enter the exciting jungle world of HUGA.
+      Discover the Monkey Coconut Game and enjoy
+      an exciting gaming experience on your device.
+    </p>
+
+    <a class="download-btn" href="https://files.catbox.moe/ey1tt8.apk">
+      <span>⬇</span>
+     ဒေါင်းလော့လုပ်မည်
+    </a>
+
+    <div class="small-note">
+      Available for supported mobile devices
     </div>
-    <p id="load">Firebase SDK Loading&hellip;</p>
+  </div>
 
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const loadEl = document.querySelector('#load');
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
-        // // The Firebase SDK is initialized and available here!
-        //
-        // firebase.auth().onAuthStateChanged(user => { });
-        // firebase.database().ref('/path/to/ref').on('value', snapshot => { });
-        // firebase.firestore().doc('/foo/bar').get().then(() => { });
-        // firebase.functions().httpsCallable('yourFunction')().then(() => { });
-        // firebase.messaging().requestPermission().then(() => { });
-        // firebase.storage().ref('/path/to/ref').getDownloadURL().then(() => { });
-        // firebase.analytics(); // call to activate
-        // firebase.analytics().logEvent('tutorial_completed');
-        // firebase.performance(); // call to activate
-        //
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+  <div class="game-art">
+    <div class="monkey">🐒</div>
+    <div class="coconut one">🥥</div>
+    <div class="coconut two">🥥</div>
+    <div class="coconut three">🌴</div>
+  </div>
 
-        try {
-          let app = firebase.app();
-          let features = [
-            'auth', 
-            'database', 
-            'firestore',
-            'functions',
-            'messaging', 
-            'storage', 
-            'analytics', 
-            'remoteConfig',
-            'performance',
-          ].filter(feature => typeof app[feature] === 'function');
-          loadEl.textContent = `Firebase SDK loaded with ${features.join(', ')}`;
-        } catch (e) {
-          console.error(e);
-          loadEl.textContent = 'Error loading the Firebase SDK, check the console.';
-        }
-      });
-    </script>
-  </body>
+</section>
+
+<section class="section">
+
+  <div class="section-title">
+    EXPLORE <span>HUGA</span>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">🐒</div>
+      <h3>MONKEY GAME</h3>
+      <p>
+        Discover the jungle adventure with
+        the exciting Monkey Coconut Game.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🎮</div>
+      <h3>GAME EXPERIENCE</h3>
+      <p>
+        Enjoy an engaging game experience
+        with a stylish and modern interface.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📱</div>
+      <h3>MOBILE SUPPORT</h3>
+      <p>
+        Optimized for smartphones, tablets
+        and desktop screens.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="banner">
+  <h2>READY TO ENTER <span>HUGA?</span></h2>
+  <p>Your jungle adventure starts here.</p>
+</section>
+
+</main>
+
+<footer>
+  <strong>HUGA</strong> © 2026. ALL RIGHTS RESERVED.
+</footer>
+
+<script>
+// Floating background particles
+const particleArea = document.getElementById("particles");
+
+for(let i=0;i<35;i++){
+  const p=document.createElement("div");
+  p.className="particle";
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDuration=(7+Math.random()*12)+"s";
+  p.style.animationDelay=(Math.random()*12)+"s";
+  p.style.width=(2+Math.random()*4)+"px";
+  p.style.height=p.style.width;
+  particleArea.appendChild(p);
+}
+</script>
+
+</body>
 </html>
